@@ -1,11 +1,11 @@
 @import "@/styles/_tokens";
 
 .hero {
+  margin-top: 50px;
   position: relative;
-  display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 42%);
   align-items: center;
-  min-height: 270px;
+  height: 300px;
   overflow: hidden;
   border-bottom: 1px solid $border-1;
   background:
@@ -18,14 +18,13 @@
     url("@/assets/orderBanner.jpg");
   background-position: center;
   background-size: cover;
-  height: 30vh;
 }
 .heroCopy {
   position: relative;
   z-index: 1;
   width: min(100% - 60px, 1120px);
   margin: 0 auto;
-  padding: 48px;
+  padding: 100px;
 
   h1 {
     font-size: clamp(32px, 5vw, 52px);
@@ -44,7 +43,12 @@
 }
 
 .pdImg {
-  width: 150px;
+  width: 180px;
+  height: 180px;
+  border-radius: 20px;
+}
+.confirmImg {
+  width: 300px;
   border-radius: 20px;
 }
 
@@ -71,6 +75,36 @@
 
   input {
     accent-color: $btn-3;
+  }
+}
+.pdCard {
+  height: 90%;
+  border: 2px solid $primary-4;
+  border-radius: 20px;
+  background-color: $bg-1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  img {
+    margin-top: 8px;
+    width: 80px;
+    border-radius: 20px;
+  }
+
+  p {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: $text-4;
+  }
+  &:hover {
+    border: 2px solid $primary-2;
+    background-color: $bg-2;
+
+    p {
+      color: $text-2;
+    }
   }
 }
 
@@ -186,7 +220,7 @@
 }
 
 .confirmBox {
-  margin: 0 28px 32px;
+  margin: 32px;
   padding: 20px 24px;
   border: 1px solid $border-1;
   border-radius: 8px;

@@ -114,8 +114,8 @@ function ProductsPage() {
       </section>
       <section className="container my-10">
         <div>
-          <div className="filter-group">
-            風格{" "}
+          <div className="filter-group fs-5">
+            <span className="fw-bold me-2">風格</span>
             {styleOptions.map((style) => (
               <button
                 key={style}
@@ -127,8 +127,8 @@ function ProductsPage() {
             ))}
           </div>
         </div>
-        <div className="filter-group mt-3">
-          長度{" "}
+        <div className="filter-group mt-3 fs-5">
+          <span className="fw-bold me-2">長度</span>
           {lengthOptions.map((length) => (
             <button
               key={length}
@@ -139,8 +139,8 @@ function ProductsPage() {
             </button>
           ))}
         </div>
-        <div className="filter-group mt-3">
-          甲型{" "}
+        <div className="filter-group mt-3 fs-5">
+          <span className="fw-bold me-2">甲型</span>
           {shapeOptions.map((shape) => (
             <button
               key={shape}
@@ -158,7 +158,7 @@ function ProductsPage() {
             {filteredProducts.length > 0 ? (
               filteredProducts.map((product) => (
                 <div className="col" key={product.id}>
-                  <div className="card h-100 py-2">
+                  <div className="card h-100 py-2 bg-bg-2">
                     <div className="m-3">
                       <img
                         src={product.images[0]}
