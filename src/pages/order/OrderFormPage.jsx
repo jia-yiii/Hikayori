@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import nail from "@/assets/nails/orange.png";
 import style from "@/pages/order/orderFormPage.module.scss";
 import Button from "@/components/common/Button";
 import Custom from "@/components/page/order/CustomSize";
 import { IconConfettiFilled } from "@tabler/icons-react";
+import products from "@/data/nailStyles";
 
 function OrderFormPage() {
+  const [selectedProduct, setSelectedProduct] = useState(products[0]);
+  const [isSelecting, setIsSelecting] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const { control, register, setValue } = useForm({
     defaultValues: {
@@ -56,9 +58,7 @@ function OrderFormPage() {
       .join("、");
   const getConfirmText = () => {
     const confirmItems = [
-      ["款式", "暖橙日常・柔光承雲"],
-      ["原款甲型", "方圓"],
-      ["原款長度", "中"],
+      ["款式", selectedProduct.pd_name],
       ["喜歡的感覺", showValue(formValues.style)],
       ["想要的長度", showValue(formValues.length)],
       ["想要的形狀", showValue(formValues.shape)],
@@ -118,20 +118,44 @@ function OrderFormPage() {
               <IconConfettiFilled className="me-2 mb-1" />
               款式確認
             </h2>
-            <div className="d-flex gap-6 ps-6">
-              <img
-                src={nail}
-                className={`${style.pdImg}`}
-                alt="selectedPdImg"
-              />
-              <div>
-                <h4> 暖橙日常・柔光承雲</h4>
-                <p>甲型：方圓</p>
-                <p>長度：中</p>
-                <Button variant="outline" size="sm">
-                  重新挑選
-                </Button>
+            <div className="row">
+              <div className="d-flex gap-6 ps-6 col-auto">
+                <img
+                  src={selectedProduct.images[0]}
+                  className={style.pdImg}
+                  alt={selectedProduct.pd_ame}
+                />
+                <div>
+                  <h4> {selectedProduct.pd_name}</h4>
+                  <p>甲型：{selectedProduct.shape}</p>
+                  <p>長度：{selectedProduct.length}</p>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setIsSelecting(true)}
+                  >
+                    更換款式
+                  </Button>
+                </div>
               </div>
+              {isSelecting && (
+                <div className="d-flex gap-4 flex-wrap mt-4 col ps-6">
+                  {products.map((product) => (
+                    <button
+                      key={product.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedProduct(product);
+                        setIsSelecting(false);
+                      }}
+                      className={style.pdCard}
+                    >
+                      <img src={product.images[0]} alt={product.pd_name} />
+                      <p>{product.pd_name}</p>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </section>
           <section>
@@ -274,79 +298,80 @@ function OrderFormPage() {
               <IconConfettiFilled className="me-2 mb-1" />
               最後確認
             </h2>
-            <div className={style.confirmBox}>
-              <dl>
-                <div>
-                  <dt>款式</dt>
-                  <dd>暖橙日常・柔光承雲</dd>
+            <div className="px-9 pb-8">
+              <div className={`row ${style.confirmBox} py-10`}>
+                <div className="col-auto d-flex align-items-center px-8">
+                  <img
+                    src={selectedProduct.images[0]}
+                    alt={selectedProduct.id}
+                    className={style.confirmImg}
+                  />
                 </div>
-                <div>
-                  <dt>原款甲型</dt>
-                  <dd>方圓</dd>
-                </div>
-                <div>
-                  <dt>原款長度</dt>
-                  <dd>中</dd>
-                </div>
-                <div>
-                  <dt>喜歡的感覺</dt>
-                  <dd>{showValue(formValues.style)}</dd>
-                </div>
-                <div>
-                  <dt>想要的長度</dt>
-                  <dd>{showValue(formValues.length)}</dd>
-                </div>
-                <div>
-                  <dt>想要的形狀</dt>
-                  <dd>{showValue(formValues.shape)}</dd>
-                </div>
-                <div>
-                  <dt>尺寸類型</dt>
-                  <dd>{showValue(sizeTypeLabels[sizeType])}</dd>
-                </div>
-                {sizeType === "standard" && (
+                <dl className="col px-8">
                   <div>
-                    <dt>公版尺寸</dt>
-                    <dd>{showValue(formValues.size)}</dd>
+                    <dt>款式</dt>
+                    <dd>{selectedProduct.pd_name}</dd>
                   </div>
-                )}
-                {sizeType === "custom" && (
-                  <>
+                  <div>
+                    <dt>喜歡的感覺</dt>
+                    <dd>{showValue(formValues.style)}</dd>
+                  </div>
+                  <div>
+                    <dt>想要的長度</dt>
+                    <dd>{showValue(formValues.length)}</dd>
+                  </div>
+                  <div>
+                    <dt>想要的形狀</dt>
+                    <dd>{showValue(formValues.shape)}</dd>
+                  </div>
+                  <div>
+                    <dt>尺寸類型</dt>
+                    <dd>{showValue(sizeTypeLabels[sizeType])}</dd>
+                  </div>
+                  {sizeType === "standard" && (
                     <div>
-                      <dt>客製方式</dt>
-                      <dd>{showValue(customTypeLabels[customType])}</dd>
+                      <dt>公版尺寸</dt>
+                      <dd>{showValue(formValues.size)}</dd>
                     </div>
-                    {customType === "softTape" && (
-                      <>
-                        <div>
-                          <dt>左手尺寸</dt>
-                          <dd>{renderHandSize("left")}</dd>
-                        </div>
-                        <div>
-                          <dt>右手尺寸</dt>
-                          <dd>{renderHandSize("right")}</dd>
-                        </div>
-                      </>
-                    )}
-                    {customType === "mold" && (
-                      <>
-                        <div>
-                          <dt>模土姓名</dt>
-                          <dd>{showValue(formValues.mold?.name)}</dd>
-                        </div>
-                        <div>
-                          <dt>模土電話</dt>
-                          <dd>{showValue(formValues.mold?.tel)}</dd>
-                        </div>
-                      </>
-                    )}
-                  </>
-                )}
-                <div>
-                  <dt>備註</dt>
-                  <dd>{showValue(formValues.message)}</dd>
-                </div>
-              </dl>
+                  )}
+                  {sizeType === "custom" && (
+                    <>
+                      <div>
+                        <dt>客製方式</dt>
+                        <dd>{showValue(customTypeLabels[customType])}</dd>
+                      </div>
+                      {customType === "softTape" && (
+                        <>
+                          <div>
+                            <dt>左手尺寸</dt>
+                            <dd>{renderHandSize("left")}</dd>
+                          </div>
+                          <div>
+                            <dt>右手尺寸</dt>
+                            <dd>{renderHandSize("right")}</dd>
+                          </div>
+                        </>
+                      )}
+                      {customType === "mold" && (
+                        <>
+                          <div>
+                            <dt>模土姓名</dt>
+                            <dd>{showValue(formValues.mold?.name)}</dd>
+                          </div>
+                          <div>
+                            <dt>模土電話</dt>
+                            <dd>{showValue(formValues.mold?.tel)}</dd>
+                          </div>
+                        </>
+                      )}
+                    </>
+                  )}
+                  <div>
+                    <dt>備註</dt>
+                    <dd>{showValue(formValues.message)}</dd>
+                  </div>
+                </dl>
+              </div>
             </div>
             <div className="d-flex justify-content-center gap-12">
               <Button variant="outline">加入收藏庫</Button>

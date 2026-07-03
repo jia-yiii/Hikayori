@@ -5,10 +5,12 @@ import HomePage from "@/pages/home/HomePage";
 import GuidePage from "@/pages/guide/GuidePage";
 import OrderPage from "@/pages/order/OrderFormPage";
 import ProductsPage from "@/pages/products/ProductsPage";
+import ScrollToTop from "./components/common/ScrollToTop";
 
 function App() {
   return (
     <>
+      <ScrollToTop />
       <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
