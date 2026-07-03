@@ -81,7 +81,7 @@ function CustomSize({ control, fingers, register, setValue, style }) {
           </p>
           <div className={style.inputRow}>
             <label htmlFor="name" className="form-label fw-bold">
-              姓名
+              模土姓名
             </label>
             <div>
               <input
@@ -94,7 +94,7 @@ function CustomSize({ control, fingers, register, setValue, style }) {
           </div>
           <div className={style.inputRow}>
             <label htmlFor="tel" className="form-label fw-bold">
-              收件人電話
+              模土電話
             </label>
             <div>
               <input
